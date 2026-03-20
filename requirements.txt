@@ -1,0 +1,28 @@
+# ─── Multi-LLM Debate App — Python Dependencies ───────────────────────────────
+# Install: pip install -r requirements.txt
+#
+# Versions are pinned to the minor level to ensure reproducible deployments
+# while still receiving non-breaking patch updates.
+# Run `pip install --upgrade -r requirements.txt` to pull latest patches.
+
+# ── Web Framework ─────────────────────────────────────────────────────────────
+fastapi>=0.111.0,<0.112.0          # ASGI web framework
+uvicorn[standard]>=0.29.0,<0.30.0  # ASGI server (includes websockets + uvloop)
+
+# ── LLM Adapter ───────────────────────────────────────────────────────────────
+litellm>=1.40.0,<2.0.0             # Unified adapter for Gemini, Groq, Mistral
+
+# ── Environment / Config ──────────────────────────────────────────────────────
+python-dotenv>=1.0.0,<2.0.0        # Load .env into os.environ
+
+# ── Data Validation ───────────────────────────────────────────────────────────
+pydantic>=2.7.0,<3.0.0             # Request/response models + validation
+
+# ── Rate Limiting ─────────────────────────────────────────────────────────────
+slowapi>=0.1.9,<0.2.0              # Per-IP rate limiting for FastAPI
+
+# ── Retry Logic ───────────────────────────────────────────────────────────────
+tenacity>=8.3.0,<9.0.0             # Retry with exponential back-off
+
+# ── Caching ───────────────────────────────────────────────────────────────────
+cachetools>=5.3.0,<6.0.0           # TTLCache for in-process response caching
